@@ -3,18 +3,18 @@
 //
 #include <iostream>
 using namespace std;
-int cal(int num_a, int num_b) {
-    int result;
+int cal(long long num_a, long long num_b) {
+    long long result;
     result = (num_a + num_b) * (num_a - num_b);
 
     return result;
 }
 
 int main() {
-    int a, b;
+    long long a, b;
     cin >> a >> b;
 
-    int answer = cal(a, b);
+    long long answer = cal(a, b);
     cout << answer;
 
 }
