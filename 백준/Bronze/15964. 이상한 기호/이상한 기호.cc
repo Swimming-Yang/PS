@@ -5,7 +5,7 @@
 using namespace std;
 int cal(long long num_a, long long num_b) {
     long long result;
-    result = (num_a + num_b) * (num_a - num_b);
+    result = (num_a * num_a) - (num_b * num_b);
 
     return result;
 }
