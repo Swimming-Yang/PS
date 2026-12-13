@@ -1,0 +1,18 @@
+{
+ "about": "백준 확장 프로그램이 README와 stats.svg를 만들 때 쓰는 기록입니다.",
+ "solved": [
+  {
+   "id": 2884,
+   "title": "알람 시계",
+   "language": "C++17",
+   "memory": "2064",
+   "time": "1",
+   "folder": "2884. 알람 시계",
+   "languages": [
+    "C++17"
+   ],
+   "date": "2026-12-14",
+   "updated": "2026-12-14"
+  }
+ ]
+}

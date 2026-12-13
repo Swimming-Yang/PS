@@ -1,2 +1,23 @@
 # PS
 This is an auto push repository for Baekjoon Online Judge created with [BaekjoonHub](https://github.com/BaekjoonHub/BaekjoonHub).
+
+<!-- boj-extension:start -->
+![백준 풀이 통계: 맞은 문제 1개](%EB%B0%B1%EC%A4%80/stats.svg)
+
+## 최근에 맞은 문제
+
+| 날짜 | 문제 | 언어 | 메모리 | 시간 |
+|---|---|---|---:|---:|
+| 2026-12-14 | [2884. 알람 시계](%EB%B0%B1%EC%A4%80/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) | C++17 | 2064 KB | 1 ms |
+
+<details>
+<summary>전체 목록 (1문제)</summary>
+
+| 번호 | 제목 | 언어 | 처음 맞은 날 | 코드 |
+|---:|---|---|---|---|
+| [2884](https://www.acmicpc.net/problem/2884) | 알람 시계 | C++17 | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) |
+
+</details>
+
+<sub><a href="https://chromewebstore.google.com/detail/pdjmlcldkjegbmgapbklccfeffggnbhn">백준 확장 프로그램</a>이 맞았습니다!!를 받을 때마다 이 부분을 고칩니다. 마지막 갱신 2026-12-14</sub>
+<!-- boj-extension:end -->
