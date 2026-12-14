@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="784" height="244" viewBox="0 0 784 244" role="img" aria-labelledby="t">
-<title id="t">백준 풀이 통계: 맞은 문제 2개</title>
+<title id="t">백준 풀이 통계: 맞은 문제 3개</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; font-size: 12px; }
   .bg { fill: #ffffff; stroke: #d1d9e0; }
@@ -30,9 +30,9 @@
 
 <g class="in">
   <text x="24" y="34" class="m">맞은 문제</text>
-  <text x="22" y="92" class="n">2</text>
+  <text x="22" y="92" class="n">3</text>
   <line class="line" x1="24" y1="116" x2="192" y2="116"/>
-  <text x="24" y="144" class="m">이번 달</text><text x="192" y="144" class="t b" text-anchor="end">2문제</text>
+  <text x="24" y="144" class="m">이번 달</text><text x="192" y="144" class="t b" text-anchor="end">3문제</text>
   <text x="24" y="170" class="m">연속 풀이</text><text x="192" y="170" class="t b" text-anchor="end">1일</text>
   <text x="24" y="196" class="m">사용한 언어</text><text x="192" y="196" class="t b" text-anchor="end">1개</text>
 </g>
@@ -42,7 +42,7 @@
 <rect class="track" x="240" y="42" width="520" height="8" rx="4"/>
 <g clip-path="url(#bar)"><g class="grow"><rect x="240.0" y="42" width="518.0" height="8" fill="#f34b7d"/></g></g>
 <g class="in" style="animation-delay:.3s">
-  <rect x="240" y="65" width="10" height="10" rx="2" fill="#f34b7d"/><text x="256" y="74" class="t">C++ <tspan class="m">2문제 · 100.0%</tspan></text>
+  <rect x="240" y="65" width="10" height="10" rx="2" fill="#f34b7d"/><text x="256" y="74" class="t">C++ <tspan class="m">3문제 · 100.0%</tspan></text>
 </g>
 
 <g class="in" style="animation-delay:.2s">
@@ -309,5 +309,5 @@
 <rect class="c l0" style="animation-delay:0.92s" x="708" y="201" width="10" height="10" rx="2"><title>2026-12-11: 0문제</title></rect>
 <rect class="c l0" style="animation-delay:0.92s" x="708" y="214" width="10" height="10" rx="2"><title>2026-12-12: 0문제</title></rect>
 <rect class="c l0" style="animation-delay:0.94s" x="721" y="136" width="10" height="10" rx="2"><title>2026-12-13: 0문제</title></rect>
-<rect class="c l2" style="animation-delay:0.94s" x="721" y="149" width="10" height="10" rx="2"><title>2026-12-14: 2문제</title></rect>
+<rect class="c l3" style="animation-delay:0.94s" x="721" y="149" width="10" height="10" rx="2"><title>2026-12-14: 3문제</title></rect>
 </svg>

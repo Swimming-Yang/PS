@@ -22,6 +22,19 @@
    "time": "1",
    "folder": "10430. 나머지",
    "languages": [
+    "C++"
+   ],
+   "date": "2026-12-14",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": 2588,
+   "title": "곱셈",
+   "language": "C++17",
+   "memory": "2064",
+   "time": "1",
+   "folder": "2588. 곱셈",
+   "languages": [
     "C++17"
    ],
    "date": "2026-12-14",
