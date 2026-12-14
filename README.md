@@ -2,29 +2,30 @@
 This is an auto push repository for Baekjoon Online Judge created with [BaekjoonHub](https://github.com/BaekjoonHub/BaekjoonHub).
 
 <!-- boj-extension:start -->
-![백준 풀이 통계: 맞은 문제 7개](%EB%B0%B1%EC%A4%80/stats.svg)
+![백준 풀이 통계: 맞은 문제 8개](%EB%B0%B1%EC%A4%80/stats.svg)
 
 ## 최근에 맞은 문제
 
 | 날짜 | 문제 | 언어 | 메모리 | 시간 |
 |---|---|---|---:|---:|
+| 2026-12-15 | [10809. 알파벳 찾기](%EB%B0%B1%EC%A4%80/10809.%20%EC%95%8C%ED%8C%8C%EB%B2%B3%20%EC%B0%BE%EA%B8%B0) | C++17 | 2068 KB | 2 ms |
 | 2026-12-15 | [2675. 문자열 반복](%EB%B0%B1%EC%A4%80/2675.%20%EB%AC%B8%EC%9E%90%EC%97%B4%20%EB%B0%98%EB%B3%B5) | C++17 | 2068 KB | 1 ms |
 | 2026-12-15 | [1152. 단어의 개수](%EB%B0%B1%EC%A4%80/1152.%20%EB%8B%A8%EC%96%B4%EC%9D%98%20%EA%B0%9C%EC%88%98) | C++17 | 5032 KB | 30 ms |
 | 2026-12-15 | [8393. 합](%EB%B0%B1%EC%A4%80/8393.%20%ED%95%A9) | C++17 | 2064 KB | 1 ms |
 | 2026-12-15 | [10818. 최소, 최대](%EB%B0%B1%EC%A4%80/10818.%20%EC%B5%9C%EC%86%8C%2C%20%EC%B5%9C%EB%8C%80) | C++17 | 5844 KB | 283 ms |
-| 2026-12-14 | [2588. 곱셈](%EB%B0%B1%EC%A4%80/2588.%20%EA%B3%B1%EC%85%88) | C++17 | 2064 KB | 1 ms |
 
 <details>
-<summary>전체 목록 (7문제)</summary>
+<summary>전체 목록 (8문제)</summary>
 
 | 번호 | 제목 | 언어 | 처음 맞은 날 | 코드 |
 |---:|---|---|---|---|
 | [1152](https://www.acmicpc.net/problem/1152) | 단어의 개수 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/1152.%20%EB%8B%A8%EC%96%B4%EC%9D%98%20%EA%B0%9C%EC%88%98) |
 | [2588](https://www.acmicpc.net/problem/2588) | 곱셈 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2588.%20%EA%B3%B1%EC%85%88) |
-| [2675](https://www.acmicpc.net/problem/2675) | 문자열 반복 | C++17 | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/2675.%20%EB%AC%B8%EC%9E%90%EC%97%B4%20%EB%B0%98%EB%B3%B5) |
+| [2675](https://www.acmicpc.net/problem/2675) | 문자열 반복 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/2675.%20%EB%AC%B8%EC%9E%90%EC%97%B4%20%EB%B0%98%EB%B3%B5) |
 | [2884](https://www.acmicpc.net/problem/2884) | 알람 시계 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) |
 | [8393](https://www.acmicpc.net/problem/8393) | 합 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/8393.%20%ED%95%A9) |
 | [10430](https://www.acmicpc.net/problem/10430) | 나머지 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/10430.%20%EB%82%98%EB%A8%B8%EC%A7%80) |
+| [10809](https://www.acmicpc.net/problem/10809) | 알파벳 찾기 | C++17 | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/10809.%20%EC%95%8C%ED%8C%8C%EB%B2%B3%20%EC%B0%BE%EA%B8%B0) |
 | [10818](https://www.acmicpc.net/problem/10818) | 최소, 최대 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/10818.%20%EC%B5%9C%EC%86%8C%2C%20%EC%B5%9C%EB%8C%80) |
 
 </details>
