@@ -2,26 +2,28 @@
 This is an auto push repository for Baekjoon Online Judge created with [BaekjoonHub](https://github.com/BaekjoonHub/BaekjoonHub).
 
 <!-- boj-extension:start -->
-![백준 풀이 통계: 맞은 문제 3개](%EB%B0%B1%EC%A4%80/stats.svg)
+![백준 풀이 통계: 맞은 문제 4개](%EB%B0%B1%EC%A4%80/stats.svg)
 
 ## 최근에 맞은 문제
 
 | 날짜 | 문제 | 언어 | 메모리 | 시간 |
 |---|---|---|---:|---:|
+| 2026-12-15 | [10818. 최소, 최대](%EB%B0%B1%EC%A4%80/10818.%20%EC%B5%9C%EC%86%8C%2C%20%EC%B5%9C%EB%8C%80) | C++17 | 5844 KB | 283 ms |
 | 2026-12-14 | [2588. 곱셈](%EB%B0%B1%EC%A4%80/2588.%20%EA%B3%B1%EC%85%88) | C++17 | 2064 KB | 1 ms |
 | 2026-12-14 | [10430. 나머지](%EB%B0%B1%EC%A4%80/10430.%20%EB%82%98%EB%A8%B8%EC%A7%80) | C++17 | 2064 KB | 1 ms |
 | 2026-12-14 | [2884. 알람 시계](%EB%B0%B1%EC%A4%80/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) | C++17 | 2064 KB | 1 ms |
 
 <details>
-<summary>전체 목록 (3문제)</summary>
+<summary>전체 목록 (4문제)</summary>
 
 | 번호 | 제목 | 언어 | 처음 맞은 날 | 코드 |
 |---:|---|---|---|---|
-| [2588](https://www.acmicpc.net/problem/2588) | 곱셈 | C++17 | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2588.%20%EA%B3%B1%EC%85%88) |
+| [2588](https://www.acmicpc.net/problem/2588) | 곱셈 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2588.%20%EA%B3%B1%EC%85%88) |
 | [2884](https://www.acmicpc.net/problem/2884) | 알람 시계 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) |
 | [10430](https://www.acmicpc.net/problem/10430) | 나머지 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/10430.%20%EB%82%98%EB%A8%B8%EC%A7%80) |
+| [10818](https://www.acmicpc.net/problem/10818) | 최소, 최대 | C++17 | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/10818.%20%EC%B5%9C%EC%86%8C%2C%20%EC%B5%9C%EB%8C%80) |
 
 </details>
 
-<sub><a href="https://chromewebstore.google.com/detail/pdjmlcldkjegbmgapbklccfeffggnbhn">백준 확장 프로그램</a>이 맞았습니다!!를 받을 때마다 이 부분을 고칩니다. 마지막 갱신 2026-12-14</sub>
+<sub><a href="https://chromewebstore.google.com/detail/pdjmlcldkjegbmgapbklccfeffggnbhn">백준 확장 프로그램</a>이 맞았습니다!!를 받을 때마다 이 부분을 고칩니다. 마지막 갱신 2026-12-15</sub>
 <!-- boj-extension:end -->
