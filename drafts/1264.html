@@ -1,0 +1,83 @@
+<p><img alt="BOJ 1264 모음의 개수 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/1264.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2068 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>각 줄은 영어 대소문자, ',', '.', '!', '?', 공백으로 구성된다</li>
+<li>각 줄은 최대 255글자이다</li>
+<li>테스트 케이스 수는 정해져 있지 않다</li>
+<li>입력의 끝은 '#' 한 글자만 있는 줄이다</li>
+</ul>
+<h3>문제 요약</h3>
+<p>영문 문장이 여러 줄 주어질 때, 각 줄에 포함된 모음(a, e, i, o, u, 대소문자 모두)의 개수를 출력하는 문제이다. 입력은 '#'만 있는 줄에서 끝난다.</p>
+<p><a href="https://www.acmicpc.net/problem/1264">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>공백이 포함된 문장을 한 줄씩 읽어야 하므로 <code>cin &gt;&gt;</code> 대신 <strong><code>getline(cin, line)</code></strong>을 사용한다. 입력이 끝나거나 읽은 줄이 <code>"#"</code>이면 반복을 종료한다.</p>
+<p>각 줄의 문자를 range-based for문으로 하나씩 순회하면서 <strong><code>tolower(c)</code>로 소문자로 통일</strong>한다. 이렇게 하면 대문자 모음을 따로 비교할 필요가 없다.</p>
+<p>소문자로 바꾼 문자가 <code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, <code>'u'</code> 중 하나이면 <code>cnt</code>를 증가시키고, 한 줄의 순회가 끝나면 <code>cnt</code>를 줄바꿈과 함께 출력한다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string line;
+    while (getline(cin, line)) {
+        if (line == &quot;#&quot;) break;
+
+        int cnt = 0;
+        for (char c : line) {
+            char l = tolower(c);
+            if (l == 'a' || l == 'e' || l == 'i' || l == 'o' || l == 'u') cnt++;
+        }
+        cout &lt;&lt; cnt &lt;&lt; '\n';
+    }
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>getline으로 한 줄 읽기</h3>
+<p>공백을 포함한 한 줄 전체를 읽으며, 입력이 끝나면 false로 평가되어 반복문 조건으로 쓸 수 있다.</p>
+<pre><code class="language-cpp">string line;
+while (getline(cin, line)) {
+    if (line == &quot;#&quot;) break;
+}
+</code></pre>
+<h3>tolower</h3>
+<p>문자 하나를 소문자로 바꿔 대소문자 구분 없는 비교를 간단하게 만든다.</p>
+<pre><code class="language-cpp">char l = tolower('A'); // 'a'
+</code></pre>
+<h3>range-based for</h3>
+<p>문자열의 각 문자를 인덱스 없이 순서대로 순회한다.</p>
+<pre><code class="language-cpp">for (char c : line) {
+    // c 사용
+}
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>시간 복잡도는 전체 입력 글자 수를 L이라 할 때 O(L)이다. 각 글자를 한 번씩 보고 상수 번의 비교만 하므로 충분히 빠르다. 공간 복잡도는 한 줄을 저장하는 문자열뿐이라 O(1)(줄 길이 최대 255)이다.</p>
+<h3>더 빠르게</h3>
+<p>이미 선형 시간이라 알고리즘적 개선 여지는 거의 없다. 굳이 줄이자면 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>를 추가해 입출력 속도를 높일 수 있고, 출력에 <code>endl</code> 대신 <code>'\n'</code>을 쓰고 있어 이 부분은 이미 적절하다.</p>
+<h3>코드 정리</h3>
+<p><code>tolower</code>는 <code>&lt;cctype&gt;</code> 헤더에 선언되어 있으므로 <code>#include &lt;cctype&gt;</code>를 명시하는 것이 안전하다. 또 <code>tolower</code>는 int를 받고 반환하므로 <code>char</code>가 음수일 수 있는 입력에서는 <code>unsigned char</code>로 캐스팅하는 것이 정석이지만, 이 문제는 영문과 기호만 나오므로 문제가 없다. 모음 비교는 <code>string("aeiou").find(l) != string::npos</code> 같은 형태로 줄일 수도 있다.</p>
+<h3>다른 풀이</h3>
+<p>모음 문자열 <code>"aeiouAEIOU"</code>를 두고 <code>find</code>로 포함 여부를 확인하면 <code>tolower</code> 없이도 풀 수 있다. 또는 <code>switch</code>문으로 모음 케이스를 나열하는 방법도 있다.</p>
