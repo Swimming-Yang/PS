@@ -360,7 +360,7 @@ def cmd_assemble(out_dir, pid, ai_path):
     card_url = f"https://raw.githubusercontent.com/{REPO}/{DRAFT_BRANCH}/cards/{pid}.png"
     post_title = f"[{ctx['lang']}]BOJ {ctx['id']} {ctx['title']}"
     tier_txt = f"{ctx['tier']} {ctx['level']}".strip()
-    tags = ", ".join(dict.fromkeys(["백준", "BOJ", ctx["lang"], *ctx["tags"], tier_txt]))
+    tags = ", ".join(dict.fromkeys(["백준", "BOJ", ctx["lang"], *ctx["tags"], *([tier_txt] if ctx["level"] else [])]))
     body_md = build_markdown(ctx, ai, card_url)
     body_html = md.markdown(body_md, extensions=["tables", "fenced_code"])
 
