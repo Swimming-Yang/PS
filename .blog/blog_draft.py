@@ -85,15 +85,29 @@ def tier_of(level):
     return TIER_NAMES[(level - 1) // 5], ROMAN[(level - 1) % 5]
 
 
+WARNINGS = []
+
+
 def fetch_solvedac(pid):
     import requests
-    try:
-        r = requests.get("https://solved.ac/api/v3/problem/show", params={"problemId": pid},
-                         headers={"User-Agent": UA, "Accept": "application/json"}, timeout=15)
-        r.raise_for_status()
-        d = r.json()
-    except Exception as e:  # noqa: BLE001
-        print(f"solved.ac 조회 실패: {e}", file=sys.stderr)
+    d, last = None, None
+    # 브라우저 흉내 UA는 Cloudflare에 막히는 경우가 있어 단순한 UA부터 시도한다
+    for ua in ["ps-blog-draft/1.0 (+https://github.com/%s)" % REPO, None, UA]:
+        headers = {"Accept": "application/json", "x-solvedac-language": "ko"}
+        if ua:
+            headers["User-Agent"] = ua
+        try:
+            r = requests.get("https://solved.ac/api/v3/problem/show", params={"problemId": pid},
+                             headers=headers, timeout=15)
+            if r.ok:
+                d = r.json()
+                break
+            last = f"HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            last = str(e)[:200]
+    if d is None:
+        WARNINGS.append(f"solved.ac 조회 실패({last}): 난이도를 알 수 없어요")
+        print(f"solved.ac 조회 실패: {last}", file=sys.stderr)
         return {}
     tags = []
     for t in d.get("tags", []):
@@ -110,6 +124,7 @@ def fetch_boj(pid):
                          headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}, timeout=15)
         r.raise_for_status()
     except Exception as e:  # noqa: BLE001
+        WARNINGS.append(f"백준 문제 페이지 조회 실패({str(e)[:120]}): 시간·메모리 제한이 비어 있어요")
         print(f"백준 문제 페이지 조회 실패: {e}", file=sys.stderr)
         return {}
     soup = BeautifulSoup(r.text, "html.parser")
@@ -126,6 +141,9 @@ def fetch_boj(pid):
         el = soup.select_one(sel)
         if el:
             info[key] = el.get_text("\n", strip=True)
+    tags = [a.get_text(strip=True) for a in soup.select("a.spoiler-link[href^=\"/problem/tag/\"]")]
+    if tags:
+        info["tags"] = list(dict.fromkeys(tags))
     title = soup.select_one("#problem_title")
     if title:
         info["title"] = title.get_text(strip=True)
@@ -260,7 +278,8 @@ def cmd_prepare(folder_rel, out_dir):
     tier, level = tier_of(sac.get("level", 0))
 
     ctx = {
-        "id": pid, "title": title, "tier": tier, "level": level, "tags": sac.get("tags", []),
+        "id": pid, "title": title, "tier": tier, "level": level,
+        "tags": sac.get("tags") or boj.get("tags", []), "warnings": WARNINGS,
         "lang": lang, "fence": fence, "code": code,
         "language": result.get("language") or lang,
         "memory": result.get("memory"), "time": result.get("time"),
@@ -341,7 +360,7 @@ def cmd_assemble(out_dir, pid, ai_path):
     card_url = f"https://raw.githubusercontent.com/{REPO}/{DRAFT_BRANCH}/cards/{pid}.png"
     post_title = f"[{ctx['lang']}]BOJ {ctx['id']} {ctx['title']}"
     tier_txt = f"{ctx['tier']} {ctx['level']}".strip()
-    tags = ", ".join(dict.fromkeys(["백준", "BOJ", ctx["lang"], *ctx["tags"], tier_txt]))
+    tags = ", ".join(dict.fromkeys(["백준", "BOJ", ctx["lang"], *ctx["tags"], *([tier_txt] if ctx["level"] else [])]))
     body_md = build_markdown(ctx, ai, card_url)
     body_html = md.markdown(body_md, extensions=["tables", "fenced_code"])
 
@@ -353,7 +372,10 @@ def cmd_assemble(out_dir, pid, ai_path):
     logo = out / "assets" / "boj-logo.png"
     logo_line = (f"[백준 로고 받기](https://raw.githubusercontent.com/{REPO}/{DRAFT_BRANCH}/assets/boj-logo.png)"
                  if logo.exists() else "백준 로고 (blog-drafts 브랜치 assets/boj-logo.png에 한 번 넣어 두면 여기 링크가 생겨요)")
-    note = "" if ai else "\n> Claude 설명을 만들지 못해 (직접 작성) 칸이 남아 있어요. Actions 로그를 확인해 주세요.\n"
+    warns = list(ctx.get("warnings", []))
+    if not ai:
+        warns.append("Claude 설명을 만들지 못해 (직접 작성) 칸이 남아 있어요")
+    note = "".join(f"\n> 주의: {w}" for w in warns) + ("\n" if warns else "")
     issue = f"""**제목** `{post_title}`
 **카테고리** CS > PS
 **태그** `{tags}`
