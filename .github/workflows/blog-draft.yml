@@ -1,0 +1,109 @@
+name: 블로그 초안 만들기
+
+# 백준 풀이가 main에 올라오면 티스토리 글 초안을 만들어 이슈로 올린다.
+# 초안(md/html)과 카드 이미지는 blog-drafts 브랜치에 쌓인다.
+# Actions 탭에서 문제 번호를 넣고 직접 돌리면 이미 만든 초안도 다시 만든다.
+
+on:
+  push:
+    branches: [main]
+    paths: ["백준/**"]
+  workflow_dispatch:
+    inputs:
+      problem_id:
+        description: "초안을 (다시) 만들 문제 번호"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: blog-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 도구 설치
+        run: |
+          pip install -q requests beautifulsoup4 pillow markdown
+          npm install -g @anthropic-ai/claude-code
+
+      - name: 새 풀이 찾기
+        env:
+          EVENT: ${{ github.event_name }}
+          PROBLEM_ID: ${{ github.event.inputs.problem_id }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            python .blog/blog_draft.py folder "$PROBLEM_ID" > folders.txt
+          else
+            python .blog/blog_draft.py detect "$BEFORE" "$AFTER" > folders.txt
+          fi
+          echo "찾은 풀이:"; cat folders.txt
+
+      - name: blog-drafts 브랜치 준비
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin blog-drafts > /dev/null; then
+            git worktree add -B blog-drafts out origin/blog-drafts
+          else
+            git worktree add --orphan -b blog-drafts out
+          fi
+          printf 'work/\n' > out/.gitignore
+
+      - name: 초안 만들기
+        env:
+          EVENT: ${{ github.event_name }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          : > made.txt
+          while IFS= read -r folder; do
+            [ -z "$folder" ] && continue
+            id=$(basename "$folder" | cut -d. -f1)
+            if [ -f "out/drafts/$id.md" ] && [ "$EVENT" != "workflow_dispatch" ]; then
+              echo "$id: 이미 초안이 있어서 건너뜀"; continue
+            fi
+            work=$(python .blog/blog_draft.py prepare "$folder" out)
+            if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+              claude -p --output-format json --json-schema "$(cat "$work/schema.json")" \
+                < "$work/prompt.txt" > "$work/ai.json" || echo "$id: Claude 실행 실패, 빈칸으로 둠"
+            else
+              echo "CLAUDE_CODE_OAUTH_TOKEN 시크릿이 없어 설명 칸을 비워 둠"
+            fi
+            python .blog/blog_draft.py assemble out "$id" "$work/ai.json"
+            echo "$id" >> made.txt
+          done < folders.txt
+
+      - name: 초안과 카드 이미지 저장
+        run: |
+          [ -s made.txt ] || exit 0
+          cd out
+          git add -A
+          git diff --cached --quiet || git commit -q -m "블로그 초안: $(paste -sd, ../made.txt)"
+          git push -q origin blog-drafts
+
+      - name: 이슈 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s made.txt ] || exit 0
+          gh label create blog-draft --color 7a583a --description "티스토리 글 초안" --force
+          while IFS= read -r id; do
+            gh issue create --label blog-draft \
+              --title "$(cat "out/work/$id/issue_title.txt")" \
+              --body-file "out/work/$id/issue.md"
+          done < made.txt
