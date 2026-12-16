@@ -69,6 +69,9 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 선택: solved.ac가 익명 요청을 막으면 backstage.solved.ac에서 앱을 등록해 넣는다
+          SOLVED_AC_CLIENT_ID: ${{ secrets.SOLVED_AC_CLIENT_ID }}
+          SOLVED_AC_CLIENT_SECRET: ${{ secrets.SOLVED_AC_CLIENT_SECRET }}
         run: |
           : > made.txt
           while IFS= read -r folder; do

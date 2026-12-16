@@ -88,32 +88,47 @@ def tier_of(level):
 WARNINGS = []
 
 
-def fetch_solvedac(pid):
+def solvedac_get(path):
+    """solved.ac API v4 GET. v3는 2026년에 종료(410)됐다.
+    SOLVED_AC_CLIENT_ID/SECRET 시크릿이 있으면 앱 인증 헤더를 붙인다."""
     import requests
-    d, last = None, None
-    # 브라우저 흉내 UA는 Cloudflare에 막히는 경우가 있어 단순한 UA부터 시도한다
-    for ua in ["ps-blog-draft/1.0 (+https://github.com/%s)" % REPO, None, UA]:
-        headers = {"Accept": "application/json", "x-solvedac-language": "ko"}
-        if ua:
-            headers["User-Agent"] = ua
-        try:
-            r = requests.get("https://solved.ac/api/v3/problem/show", params={"problemId": pid},
-                             headers=headers, timeout=15)
-            if r.ok:
-                d = r.json()
-                break
-            last = f"HTTP {r.status_code}"
-        except Exception as e:  # noqa: BLE001
-            last = str(e)[:200]
-    if d is None:
-        WARNINGS.append(f"solved.ac 조회 실패({last}): 난이도를 알 수 없어요")
-        print(f"solved.ac 조회 실패: {last}", file=sys.stderr)
+    headers = {"Accept": "application/json", "User-Agent": "ps-blog-draft/1.0 (+https://github.com/%s)" % REPO}
+    cid, secret = os.environ.get("SOLVED_AC_CLIENT_ID"), os.environ.get("SOLVED_AC_CLIENT_SECRET")
+    if cid and secret:
+        headers.update({"x-client-id": cid, "x-client-secret": secret})
+    r = requests.get("https://solved.ac/api/v4" + path, headers=headers, timeout=15)
+    if not r.ok:
+        raise RuntimeError(f"HTTP {r.status_code} {r.text[:80]}")
+    return r.json()
+
+
+def tag_name(names):
+    if isinstance(names, dict):
+        v = names.get("ko") or names.get("en")
+        return v.get("name") if isinstance(v, dict) else v
+    if isinstance(names, list):
+        by = {n.get("language"): n.get("name") for n in names if isinstance(n, dict)}
+        return by.get("ko") or by.get("en")
+    return None
+
+
+def fetch_solvedac(pid):
+    try:
+        d = solvedac_get(f"/problems/{pid}")
+    except Exception as e:  # noqa: BLE001
+        WARNINGS.append(f"solved.ac 조회 실패({str(e)[:120]}): 난이도를 알 수 없어요")
+        print(f"solved.ac 조회 실패: {e}", file=sys.stderr)
         return {}
-    tags = []
-    for t in d.get("tags", []):
-        names = {n["language"]: n["name"] for n in t.get("displayNames", [])}
-        tags.append(names.get("ko") or names.get("en") or t.get("key"))
-    return {"title": d.get("titleKo"), "level": d.get("level", 0), "tags": tags}
+    titles = {t.get("language"): t.get("title") for t in d.get("titles", [])}
+    keys = [t["key"] for t in d.get("tags", []) if not t.get("isMeta")]
+    names = {}
+    if keys:
+        try:
+            names = {t["key"]: tag_name(t.get("names")) for t in solvedac_get("/tags").get("tags", [])}
+        except Exception as e:  # noqa: BLE001
+            print(f"solved.ac 태그 이름 조회 실패: {e}", file=sys.stderr)
+    return {"title": titles.get("ko") or next(iter(titles.values()), None),
+            "level": d.get("level", 0), "tags": [names.get(k) or k for k in keys]}
 
 
 def fetch_boj(pid):

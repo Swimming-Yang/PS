@@ -18,3 +18,9 @@
 ## 직접 돌리기
 
 Actions > 블로그 초안 만들기 > Run workflow에 문제 번호를 넣으면 그 문제 초안을 다시 만듭니다.
+
+## solved.ac 인증 (필요할 때만)
+
+solved.ac API는 2026년에 v3가 종료되고 v4로 바뀌었습니다. 지금은 익명 요청도 받지만 앞으로 막힐 수 있어서,
+이슈에 "solved.ac 조회 실패(HTTP 401 ...)"가 보이면 backstage.solved.ac에서 앱을 등록하고
+`SOLVED_AC_CLIENT_ID`, `SOLVED_AC_CLIENT_SECRET` 시크릿을 추가하세요.
