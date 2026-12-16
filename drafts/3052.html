@@ -1,0 +1,99 @@
+<p><img alt="BOJ 3052 나머지 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/3052.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2064 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>입력은 10개의 수이며 한 줄에 하나씩 주어진다</li>
+<li>0 ≤ 각 수 ≤ 1,000 (음이 아닌 정수)</li>
+</ul>
+<h3>문제 요약</h3>
+<p>수 10개를 입력받아 각각 42로 나눈 나머지를 구하고, 그중 서로 다른 나머지가 몇 개인지 출력하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/3052">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>입력받은 10개의 수를 <code>num_list</code> 배열에 먼저 저장한다.</p>
+<p>배열을 앞에서부터 순회하며 각 수의 나머지 <code>num_list[i] % 42</code>를 계산한다.</p>
+<p><strong>이미 기록된 나머지인지 <code>remain_list</code>를 선형 탐색</strong>으로 확인한다. 같은 값이 있으면 <code>found</code>를 true로 바꾸고 <code>break</code>한다.</p>
+<p>탐색 결과 같은 값이 없을 때만 <code>push_back</code>으로 추가한다. 마지막에 <code>remain_list.size()</code>가 서로 다른 나머지의 개수가 되므로 이를 출력한다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">//
+// Created by Swimming on 2026. 12. 17..
+//
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    //숫자 리스트
+    int num_list[10];
+
+    //나머지 리스트
+    vector &lt;int&gt; remain_list;
+
+    //숫자 리스트 채우기
+    for (int i = 0; i &lt; 10; i++) {
+        cin &gt;&gt; num_list[i];
+    }
+
+    for (int i = 0; i &lt; 10; i++) {
+        int cal_num = num_list[i] % 42;
+        bool found = false;
+        for (int j = 0; j &lt; remain_list.size(); j++) {
+            //이미 나머지가 기록이 되어있다면
+            if (remain_list[j] == cal_num) {
+                found = true;
+                break;
+            }
+        }
+        //없으면 추가
+        if (!found) remain_list.push_back(cal_num);
+    }
+    int answer = remain_list.size();
+    cout &lt;&lt; answer;
+
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>나머지 연산자 %</h3>
+<p>정수를 나눈 나머지를 구하며, 이 문제에서는 42로 나눈 값을 비교 대상으로 쓴다.</p>
+<pre><code class="language-cpp">int r = 1000 % 42; // 20
+</code></pre>
+<h3>vector의 push_back과 size</h3>
+<p>크기가 정해지지 않은 목록에 원소를 뒤에 추가하고, size()로 개수를 얻는다.</p>
+<pre><code class="language-cpp">vector&lt;int&gt; v;
+v.push_back(3);
+int n = v.size();
+</code></pre>
+<h3>bool 플래그와 break</h3>
+<p>탐색 중 원하는 값을 찾으면 플래그를 세우고 반복문을 즉시 빠져나온다.</p>
+<pre><code class="language-cpp">bool found = false;
+for (int x : v) if (x == t) { found = true; break; }
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>수의 개수를 N=10이라 하면 각 수마다 최대 N번 비교하므로 시간 O(N²), 공간 O(N)이다. N이 10으로 고정이라 실행 시간은 사실상 상수다.</p>
+<h3>더 빠르게</h3>
+<p>나머지가 0~41 범위이므로 <code>bool seen[42]</code> 배열에 표시하면 중복 확인이 O(1)이 되어 전체 O(N)으로 줄어든다. 다만 N=10에서는 체감 차이가 없다.</p>
+<h3>코드 정리</h3>
+<p><code>num_list</code> 배열에 따로 저장하지 않고 입력받는 즉시 나머지를 처리해도 된다. <code>remain_list.size()</code>는 unsigned 값이라 int로 받을 때 형 변환이 일어나는데, 직접 <code>cout &lt;&lt; remain_list.size()</code>로 출력하면 더 간단하다. 중복 탐색 부분은 <code>std::find</code>로 대체할 수 있다.</p>
+<h3>다른 풀이</h3>
+<p><code>set&lt;int&gt;</code>에 나머지를 넣고 <code>size()</code>를 출력하면 중복 처리가 자동으로 되어 코드가 가장 짧다. 또는 <code>bool seen[42]</code> 방문 배열에 표시하며 새로 표시될 때마다 카운트를 늘리는 방법도 있다.</p>
