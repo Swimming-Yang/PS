@@ -1,0 +1,86 @@
+<p><img alt="BOJ 8958 OX퀴즈 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/8958.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2068 KB / 3 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>테스트 케이스의 개수가 첫째 줄에 주어진다</li>
+<li>각 문자열의 길이는 0보다 크고 80보다 작다</li>
+<li>문자열은 O와 X로만 이루어져 있다</li>
+</ul>
+<h3>문제 요약</h3>
+<p>O와 X로 이루어진 OX퀴즈 결과 문자열에서, O가 연속될 때마다 1, 2, 3...으로 증가하는 점수를 합산해 출력하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/8958">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>테스트 케이스마다 총점 <code>answer</code>와 현재 O의 연속 점수 <code>cur_score</code>를 두고, <code>answer</code>는 0, <code>cur_score</code>는 1로 초기화한다.</p>
+<p>문자열을 앞에서부터 한 글자씩 순회하며 <strong>O이면 현재 점수를 총점에 더하고 연속 점수를 1 증가</strong>시킨다.</p>
+<p><strong>X를 만나면 연속 점수를 1로 되돌려</strong> 연속이 끊긴 것을 표현한다. X 자체는 점수를 더하지 않는다.</p>
+<p>문자열 순회가 끝나면 <code>answer</code>를 출력한다. 문자열 길이가 짧아 한 번의 선형 순회로 충분하다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int testcase_num;
+    cin &gt;&gt; testcase_num;
+
+    for(int i = 0; i &lt; testcase_num; i++) {
+        string word;
+        int answer = 0;
+        int cur_score = 1;
+
+        cin &gt;&gt; word;
+        for(int j = 0; j &lt; size(word); j++) {
+            char cur_alpha = word[j];
+            if(cur_alpha == 'O') {
+                answer += cur_score;
+                cur_score += 1;
+            }
+
+            else if(cur_alpha == 'X') {
+                cur_score = 1;
+            }
+        }
+            cout &lt;&lt; answer &lt;&lt; &quot;\n&quot;;
+    }
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>std::size()</h3>
+<p>C++17부터 컨테이너나 문자열의 크기를 반환하는 자유 함수로, <code>word.size()</code>와 같은 결과를 준다.</p>
+<pre><code class="language-cpp">string s = &quot;OOX&quot;;
+int n = size(s); // 3
+</code></pre>
+<h3>cin &gt;&gt; string</h3>
+<p>공백 전까지 한 단어를 읽어 문자열에 저장하므로 한 줄에 공백이 없는 입력을 받기에 알맞다.</p>
+<pre><code class="language-cpp">string word;
+cin &gt;&gt; word;
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>문자열 길이를 L, 테스트 케이스 수를 T라 하면 시간 복잡도는 O(T·L)이고, 추가로 쓰는 공간은 변수 몇 개뿐이라 O(1)이다. 입력 크기에 비해 충분히 효율적이다.</p>
+<h3>더 빠르게</h3>
+<p>이미 선형 시간이라 알고리즘상 더 줄일 부분은 없다. 굳이 줄이자면 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>로 입출력 속도를 높일 수 있고, 출력에 <code>endl</code> 대신 <code>"\n"</code>을 쓰는 지금 방식은 적절하다.</p>
+<h3>코드 정리</h3>
+<p><code>size(word)</code>는 부호 없는 값을 반환해 <code>int j</code>와 비교할 때 경고가 날 수 있으므로 범위 기반 for문 <code>for(char c : word)</code>로 바꾸면 더 간결하다. <code>else if(cur_alpha == 'X')</code>는 입력이 O와 X뿐이므로 <code>else</code>로 줄여도 된다. 또 <code>cout</code> 줄의 들여쓰기가 한 단계 더 깊어 정리가 필요하고, <code>&lt;string&gt;</code> 헤더를 명시적으로 포함하는 편이 안전하다.</p>
+<h3>다른 풀이</h3>
+<p>연속 점수 변수 하나만 쓰는 방식으로, O이면 <code>streak++</code>하고 <code>answer += streak</code>, X이면 <code>streak = 0</code>으로 처리할 수 있다. 이렇게 하면 변수 초기값이 0이라 더 직관적이며 결과는 같다.</p>
