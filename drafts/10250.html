@@ -1,0 +1,77 @@
+<p><img alt="BOJ 10250 ACM 호텔 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/10250.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>256 MB</td>
+<td>C++17 / 2064 KB / 3 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>1 ≤ H, W ≤ 99</li>
+<li>1 ≤ N ≤ H × W</li>
+<li>T개의 테스트 케이스가 첫 줄에 주어진다</li>
+</ul>
+<h3>문제 요약</h3>
+<p>H층 W열 호텔에서 정문과의 거리가 가까운 순서(같으면 낮은 층 우선)로 방을 배정할 때, N번째 손님의 방 번호를 구하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/10250">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>손님은 1층부터 위로 한 칸씩 채우고, 꼭대기 층까지 차면 다음 호수(열)로 넘어간다. 따라서 N번째 손님의 층은 <strong>N을 H로 나눈 나머지</strong>, 호수는 <strong>N을 H로 나눈 몫에 1을 더한 값</strong>이다.</p>
+<p>나머지가 0이면 정확히 꼭대기 층까지 채운 경우이므로 <code>floor</code>를 <code>height</code>로 보정한다. 이때 호수는 몫에 1을 더하지 않고 <code>person / height</code> 그대로 사용한다.</p>
+<p>최종 방 번호는 <code>floor * 100 + room</code>으로 계산해 출력한다. 호수가 최대 99라 두 자리로 충분하고, W 값은 계산에 쓰이지 않는다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int testcase_num;
+    cin &gt;&gt; testcase_num;
+    for(int i = 0; i &lt; testcase_num; i++){
+        int height, width, person;
+        cin &gt;&gt; height &gt;&gt; width &gt;&gt; person;
+
+        int floor = person % height;
+        if(floor == 0) floor = height;
+        int room = (person / height) + 1;
+        if(person % height == 0) room = person / height;
+
+        int answer = floor * 100 + room;
+
+        cout &lt;&lt; answer &lt;&lt; &quot;\n&quot;;
+    }
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>몫과 나머지로 2차원 위치 계산</h3>
+<p>1부터 시작하는 순번을 행과 열로 바꿀 때는 <code>(n-1)</code>을 쓰면 나머지 0 예외 처리를 피할 수 있다.</p>
+<pre><code class="language-cpp">int floor = (n - 1) % h + 1;
+int room = (n - 1) / h + 1;
+</code></pre>
+<h3>개행 출력</h3>
+<p><code>endl</code> 대신 <code>"\n"</code>을 쓰면 매번 버퍼를 비우지 않아 출력이 더 빠르다.</p>
+<pre><code class="language-cpp">cout &lt;&lt; answer &lt;&lt; &quot;\n&quot;;
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>테스트 케이스당 O(1)이라 전체 시간 복잡도는 O(T)이고, 추가 메모리는 O(1)이다. 입력 크기에 비해 충분히 효율적이다.</p>
+<h3>더 빠르게</h3>
+<p>계산 자체는 이미 상수 시간이라 알고리즘상 개선할 부분은 없다. 굳이 줄인다면 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>로 입출력만 가속할 수 있다.</p>
+<h3>코드 정리</h3>
+<p><code>person % height == 0</code>을 두 번 검사하고 <code>room</code>도 덮어쓰고 있다. <code>(person - 1) % height + 1</code>과 <code>(person - 1) / height + 1</code>을 쓰면 조건문 없이 두 줄로 정리된다. 또 <code>floor</code>는 <code>&lt;cmath&gt;</code>의 함수 이름과 겹칠 수 있어 <code>fl</code>이나 <code>y</code> 같은 이름이 더 안전하다.</p>
+<h3>다른 풀이</h3>
+<p>이중 반복문으로 열을 바깥, 층을 안쪽에 두고 N번째까지 세는 시뮬레이션도 가능하다. 입력 제약이 작아 통과하지만 O(H×W)라 수식 풀이보다 느리다.</p>
