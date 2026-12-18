@@ -2,20 +2,20 @@
 This is an auto push repository for Baekjoon Online Judge created with [BaekjoonHub](https://github.com/BaekjoonHub/BaekjoonHub).
 
 <!-- boj-extension:start -->
-![백준 풀이 통계: 맞은 문제 13개](%EB%B0%B1%EC%A4%80/stats.svg)
+![백준 풀이 통계: 맞은 문제 14개](%EB%B0%B1%EC%A4%80/stats.svg)
 
 ## 최근에 맞은 문제
 
 | 날짜 | 문제 | 언어 | 메모리 | 시간 |
 |---|---|---|---:|---:|
+| 2026-12-18 | [4153. 직각삼각형](%EB%B0%B1%EC%A4%80/4000~4999/4100~4199/4153.%20%EC%A7%81%EA%B0%81%EC%82%BC%EA%B0%81%ED%98%95) | C++17 | 2064 KB | 1 ms |
 | 2026-12-18 | [8958. OX퀴즈](%EB%B0%B1%EC%A4%80/8000~8999/8900~8999/8958.%20OX%ED%80%B4%EC%A6%88) | C++17 | 2068 KB | 3 ms |
 | 2026-12-17 | [2577. 숫자의 개수](%EB%B0%B1%EC%A4%80/2000~2999/2500~2599/2577.%20%EC%88%AB%EC%9E%90%EC%9D%98%20%EA%B0%9C%EC%88%98) | C++17 | 2064 KB | 1 ms |
 | 2026-12-17 | [3052. 나머지](%EB%B0%B1%EC%A4%80/3052.%20%EB%82%98%EB%A8%B8%EC%A7%80) | C++17 | 2064 KB | 1 ms |
 | 2026-12-16 | [1546. 평균](%EB%B0%B1%EC%A4%80/1000~1999/1500~1599/1546.%20%ED%8F%89%EA%B7%A0) | C++17 | 2064 KB | 1 ms |
-| 2026-12-15 | [1264. 모음의 개수](%EB%B0%B1%EC%A4%80/1000~1999/1200~1299/1264.%20%EB%AA%A8%EC%9D%8C%EC%9D%98%20%EA%B0%9C%EC%88%98) | C++17 | 2068 KB | 1 ms |
 
 <details>
-<summary>전체 목록 (13문제)</summary>
+<summary>전체 목록 (14문제)</summary>
 
 | 번호 | 제목 | 언어 | 처음 맞은 날 | 코드 |
 |---:|---|---|---|---|
@@ -27,8 +27,9 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 | [2675](https://www.acmicpc.net/problem/2675) | 문자열 반복 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2600~2699/2675.%20%EB%AC%B8%EC%9E%90%EC%97%B4%20%EB%B0%98%EB%B3%B5) |
 | [2884](https://www.acmicpc.net/problem/2884) | 알람 시계 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2800~2899/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) |
 | [3052](https://www.acmicpc.net/problem/3052) | 나머지 | C++ | 2026-12-17 | [보기](%EB%B0%B1%EC%A4%80/3052.%20%EB%82%98%EB%A8%B8%EC%A7%80) |
+| [4153](https://www.acmicpc.net/problem/4153) | 직각삼각형 | C++17 | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/4000~4999/4100~4199/4153.%20%EC%A7%81%EA%B0%81%EC%82%BC%EA%B0%81%ED%98%95) |
 | [8393](https://www.acmicpc.net/problem/8393) | 합 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/8000~8999/8300~8399/8393.%20%ED%95%A9) |
-| [8958](https://www.acmicpc.net/problem/8958) | OX퀴즈 | C++17 | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/8000~8999/8900~8999/8958.%20OX%ED%80%B4%EC%A6%88) |
+| [8958](https://www.acmicpc.net/problem/8958) | OX퀴즈 | C++ | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/8000~8999/8900~8999/8958.%20OX%ED%80%B4%EC%A6%88) |
 | [10430](https://www.acmicpc.net/problem/10430) | 나머지 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/10000~10999/10400~10499/10430.%20%EB%82%98%EB%A8%B8%EC%A7%80) |
 | [10809](https://www.acmicpc.net/problem/10809) | 알파벳 찾기 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/10000~10999/10800~10899/10809.%20%EC%95%8C%ED%8C%8C%EB%B2%B3%20%EC%B0%BE%EA%B8%B0) |
 | [10818](https://www.acmicpc.net/problem/10818) | 최소, 최대 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/10000~10999/10800~10899/10818.%20%EC%B5%9C%EC%86%8C%2C%20%EC%B5%9C%EB%8C%80) |
