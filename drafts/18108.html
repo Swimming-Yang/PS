@@ -1,0 +1,67 @@
+<p><img alt="BOJ 18108 1998년생인 내가 태국에서는 2541년생?! Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/18108.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초 (추가 시간 없음)</td>
+<td>1024 MB</td>
+<td>C++17 / 2064 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>1000 ≤ y ≤ 3000</li>
+</ul>
+<h3>문제 요약</h3>
+<p>태국에서 사용하는 불기 연도 <code>y</code>가 주어질 때 이를 서기 연도로 바꿔 출력하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/18108">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>문제의 예시를 보면 서기 2019년이 불기 2562년이다. 따라서 <strong>불기 연도는 서기 연도보다 항상 543만큼 크다</strong>는 관계를 얻을 수 있다.</p>
+<p>불기 연도를 <code>year</code>에 입력받은 뒤 <code>year - 543</code>을 계산해 바로 출력한다. 조건 분기나 반복 없이 뺄셈 한 번으로 끝난다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+using namespace std;
+
+int main() {
+
+    int year;
+    cin &gt;&gt; year;
+
+    cout &lt;&lt; year - 543;
+    return 0;
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>cin / cout</h3>
+<p><code>iostream</code>의 표준 입출력 객체로, <code>&gt;&gt;</code>로 값을 입력받고 <code>&lt;&lt;</code>로 값을 출력한다.</p>
+<pre><code class="language-cpp">int year;
+cin &gt;&gt; year;
+cout &lt;&lt; year;
+</code></pre>
+<h3>출력문 안에서의 연산</h3>
+<p><code>cout</code>에는 변수뿐 아니라 계산식도 바로 넘길 수 있어 결과를 담을 변수를 따로 만들지 않아도 된다.</p>
+<pre><code class="language-cpp">cout &lt;&lt; year - 543;
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>입력 한 번, 뺄셈 한 번, 출력 한 번이므로 시간 복잡도는 O(1)이다. 정수 변수 하나만 사용하므로 공간 복잡도도 O(1)이다.</p>
+<h3>더 빠르게</h3>
+<p>알고리즘 면에서 더 개선할 부분은 없다. 입출력이 한 번씩뿐이라 <code>ios::sync_with_stdio(false)</code> 같은 입출력 최적화도 의미 있는 차이를 만들지 않는다.</p>
+<h3>코드 정리</h3>
+<p><code>543</code>을 <code>const int OFFSET = 543;</code>처럼 이름 있는 상수로 두면 숫자의 의미가 드러난다. <code>using namespace std;</code> 대신 <code>std::cin</code>, <code>std::cout</code>을 써도 되지만, 이 정도 길이의 풀이에서는 지금 코드로도 충분히 읽기 쉽다.</p>
+<h3>다른 풀이</h3>
+<p><code>year</code> 변수를 선언해 입력받는 방식 외에 <code>scanf</code>와 <code>printf</code>를 사용할 수도 있다. 계산 방법 자체는 543을 빼는 것이 가장 단순해 별도의 다른 풀이는 필요하지 않다.</p>
