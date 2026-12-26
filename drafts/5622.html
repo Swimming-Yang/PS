@@ -1,0 +1,114 @@
+<p><img alt="BOJ 5622 다이얼 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/5622.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2068 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>2 ≤ 단어의 길이 ≤ 15</li>
+<li>단어는 알파벳 대문자로만 이루어진다</li>
+</ul>
+<h3>문제 요약</h3>
+<p>알파벳 대문자로 된 단어를 다이얼 전화기로 걸 때 필요한 최소 시간을 구하는 문제다. 숫자 1은 2초가 걸리고, 다음 숫자로 갈수록 1초씩 더 걸린다.</p>
+<p><a href="https://www.acmicpc.net/problem/5622">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>핵심은 알파벳이 어느 숫자에 속하는지 알아내서 <strong>그 숫자를 거는 시간을 바로 더하는 것</strong>이다. 숫자 1이 2초이므로 <code>ABC</code>가 있는 2번은 3초가 걸리고, 이후 묶음마다 1초씩 늘어난다.</p>
+<p>입력받은 <code>word</code>를 앞에서부터 한 글자씩 확인하면서 <code>alpha &gt;= 'A' &amp;&amp; alpha &lt;= 'C'</code>처럼 <strong>문자의 범위를 비교</strong>한다. 구간은 <code>ABC</code>, <code>DEF</code>, <code>GHI</code>, <code>JKL</code>, <code>MNO</code>, <code>PQRS</code>, <code>TUV</code>, <code>WXYZ</code>의 8개이고, 각각 3초부터 10초까지를 <code>dist</code>에 누적한다.</p>
+<p><code>PQRS</code>와 <code>WXYZ</code>는 네 글자라는 점만 주의하면 된다. 모든 글자를 처리한 뒤 <code>dist</code>를 출력한다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">//
+// Created by Swimming on 2026. 12. 26..
+//
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    string word;
+    char alpha = '1';
+    int dist = 0;
+
+    cin &gt;&gt; word;
+
+    for (int i = 0; i &lt; word.size(); i++) {
+        alpha = word[i];
+
+        //알파가 ABC면 +4 인데 ABC는  65, 66, 67
+        if (alpha &gt;= 'A' &amp;&amp; alpha &lt;= 'C') {
+            dist += 3;
+        }
+
+        if (alpha &gt;= 'D' &amp;&amp; alpha &lt;= 'F') {
+            dist += 4;
+        }
+
+        if (alpha &gt;= 'G' &amp;&amp; alpha &lt;= 'I') {
+            dist += 5;
+        }
+
+        if (alpha &gt;= 'J' &amp;&amp; alpha &lt;= 'L') {
+            dist += 6;
+        }
+
+        if (alpha &gt;= 'M' &amp;&amp; alpha &lt;= 'O') {
+            dist += 7;
+        }
+
+        if (alpha &gt;= 'P' &amp;&amp; alpha &lt;= 'S') {
+            dist += 8;
+        }
+
+        if (alpha &gt;= 'T' &amp;&amp; alpha &lt;= 'V') {
+            dist += 9;
+        }
+
+        if (alpha &gt;= 'W' &amp;&amp; alpha &lt;= 'Z') {
+            dist += 10;
+        }
+
+    }
+
+    cout &lt;&lt; dist;
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>문자 범위 비교</h3>
+<p><code>char</code>는 정수 값(ASCII 코드)을 가지므로 대소 비교로 특정 알파벳 구간에 속하는지 확인할 수 있다.</p>
+<pre><code class="language-cpp">if (c &gt;= 'A' &amp;&amp; c &lt;= 'C') {
+    dist += 3;
+}
+</code></pre>
+<h3>string 순회</h3>
+<p><code>string</code>은 <code>size()</code>와 인덱스로 순회할 수 있고, 범위 기반 <code>for</code>문을 쓰면 더 간단하다.</p>
+<pre><code class="language-cpp">string word;
+cin &gt;&gt; word;
+for (char c : word) {
+    // c를 처리
+}
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>단어 길이를 N이라 하면 글자마다 최대 8번의 범위 검사를 하므로 시간 복잡도는 O(N)이다. 공간 복잡도는 입력 문자열을 저장하는 O(N)이며, 그 외에는 상수 공간만 쓴다. N이 최대 15라 성능은 충분하다.</p>
+<h3>더 빠르게</h3>
+<p>모든 글자를 한 번은 읽어야 하므로 O(N)보다 줄일 수는 없다. 구간이 서로 겹치지 않으니 <code>else if</code>로 연결하면 조건에 맞은 뒤의 불필요한 비교를 건너뛸 수 있지만, 이 입력 크기에서는 체감할 차이가 없다.</p>
+<h3>코드 정리</h3>
+<p><code>alpha = '1'</code>이라는 초기값은 쓰이지 않으므로, <code>for (char alpha : word)</code>로 반복문 안에서 선언하면 깔끔하다. 이렇게 하면 <code>int i</code>와 <code>word.size()</code>의 부호 있는 정수와 없는 정수 비교도 사라진다. <code>string</code>을 사용하므로 <code>#include &lt;string&gt;</code>을 명시하는 편이 안전하다. 주석의 <code>ABC면 +4</code>는 실제 코드의 <code>dist += 3</code>과 다르므로 <code>+3</code>으로 고쳐야 한다.</p>
+<h3>다른 풀이</h3>
+<p>알파벳 26개의 시간을 배열에 미리 담아 두면 <code>if</code>문 없이 풀 수 있다. <code>int t[26] = {3,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,8,9,9,9,10,10,10,10};</code>을 선언하고 <code>dist += t[alpha - 'A'];</code>로 더하면 된다.</p>
