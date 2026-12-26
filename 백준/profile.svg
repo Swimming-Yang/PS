@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="112" viewBox="0 0 400 112" role="img" aria-labelledby="t">
+<title id="t">백준 맞은 문제 18개</title>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; font-size: 12px; }
+  .bg { fill: #ffffff; stroke: #d1d9e0; } .line { stroke: #d1d9e0; }
+  .t { fill: #1f2328; } .m { fill: #59636e; } .track { fill: #eff2f5; }
+  .n { font-size: 40px; font-weight: 600; fill: #1f2328; letter-spacing: -1px; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #3d444d; } .line { stroke: #3d444d; }
+    .t, .n { fill: #f0f6fc; } .m { fill: #9198a1; } .track { fill: #212830; }
+  }
+</style>
+<defs><clipPath id="bar"><rect x="170" y="24" width="210" height="6" rx="3"/></clipPath></defs>
+<rect class="bg" x=".5" y=".5" width="399" height="111" rx="6"/>
+<text x="20" y="30" class="m">백준 맞은 문제</text>
+<text x="18" y="74" class="n">18</text>
+<text x="20" y="96" class="m">이번 달 18 · 연속 1일</text>
+<line class="line" x1="150" y1="16" x2="150" y2="96"/>
+<rect class="track" x="170" y="24" width="210" height="6" rx="3"/>
+<g clip-path="url(#bar)"><rect x="170.0" y="24" width="208.0" height="6" fill="#f34b7d"/></g>
+  <rect x="170" y="47" width="10" height="10" rx="2" fill="#f34b7d"/><text x="186" y="56" class="t">C++</text><text x="380" y="56" class="m" text-anchor="end">18문제 · 100%</text>
+</svg>
