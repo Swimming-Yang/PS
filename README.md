@@ -2,33 +2,34 @@
 This is an auto push repository for Baekjoon Online Judge created with [BaekjoonHub](https://github.com/BaekjoonHub/BaekjoonHub).
 
 <!-- boj-extension:start -->
-![백준 풀이 통계: 맞은 문제 18개](%EB%B0%B1%EC%A4%80/stats.svg)
+![백준 풀이 통계: 맞은 문제 19개](%EB%B0%B1%EC%A4%80/stats.svg)
 
 ## 최근에 맞은 문제
 
 | 날짜 | 문제 | 언어 | 메모리 | 시간 |
 |---|---|---|---:|---:|
+| 2026-12-27 | [2525. 오븐 시계](%EB%B0%B1%EC%A4%80/2525.%20%EC%98%A4%EB%B8%90%20%EC%8B%9C%EA%B3%84) | C++17 | 2064 KB | 1 ms |
 | 2026-12-26 | [5622. 다이얼](%EB%B0%B1%EC%A4%80/5622.%20%EB%8B%A4%EC%9D%B4%EC%96%BC) | C++17 | 2068 KB | 1 ms |
 | 2026-12-22 | [18108. 1998년생인 내가 태국에서는 2541년생 !](%EB%B0%B1%EC%A4%80/18000~18999/18100~18199/18108.%201998%EB%85%84%EC%83%9D%EC%9D%B8%20%EB%82%B4%EA%B0%80%20%ED%83%9C%EA%B5%AD%EC%97%90%EC%84%9C%EB%8A%94%202541%EB%85%84%EC%83%9D%20!) | C++17 | 2064 KB | 1 ms |
 | 2026-12-21 | [10870. 피보나치 수 5](%EB%B0%B1%EC%A4%80/10000~10999/10800~10899/10870.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%20%EC%88%98%205) | C++17 | 2064 KB | 1 ms |
 | 2026-12-18 | [10250. ACM 호텔](%EB%B0%B1%EC%A4%80/10000~10999/10200~10299/10250.%20ACM%20%ED%98%B8%ED%85%94) | C++17 | 2064 KB | 3 ms |
-| 2026-12-18 | [4153. 직각삼각형](%EB%B0%B1%EC%A4%80/4000~4999/4100~4199/4153.%20%EC%A7%81%EA%B0%81%EC%82%BC%EA%B0%81%ED%98%95) | C++17 | 2064 KB | 1 ms |
 
 <details>
-<summary>전체 목록 (18문제)</summary>
+<summary>전체 목록 (19문제)</summary>
 
 | 번호 | 제목 | 언어 | 처음 맞은 날 | 코드 |
 |---:|---|---|---|---|
 | [1152](https://www.acmicpc.net/problem/1152) | 단어의 개수 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/1000~1999/1100~1199/1152.%20%EB%8B%A8%EC%96%B4%EC%9D%98%20%EA%B0%9C%EC%88%98) |
 | [1264](https://www.acmicpc.net/problem/1264) | 모음의 개수 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/1000~1999/1200~1299/1264.%20%EB%AA%A8%EC%9D%8C%EC%9D%98%20%EA%B0%9C%EC%88%98) |
 | [1546](https://www.acmicpc.net/problem/1546) | 평균 | C++ | 2026-12-16 | [보기](%EB%B0%B1%EC%A4%80/1000~1999/1500~1599/1546.%20%ED%8F%89%EA%B7%A0) |
+| [2525](https://www.acmicpc.net/problem/2525) | 오븐 시계 | C++17 | 2026-12-27 | [보기](%EB%B0%B1%EC%A4%80/2525.%20%EC%98%A4%EB%B8%90%20%EC%8B%9C%EA%B3%84) |
 | [2577](https://www.acmicpc.net/problem/2577) | 숫자의 개수 | C++ | 2026-12-17 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2500~2599/2577.%20%EC%88%AB%EC%9E%90%EC%9D%98%20%EA%B0%9C%EC%88%98) |
 | [2588](https://www.acmicpc.net/problem/2588) | 곱셈 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2500~2599/2588.%20%EA%B3%B1%EC%85%88) |
 | [2675](https://www.acmicpc.net/problem/2675) | 문자열 반복 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2600~2699/2675.%20%EB%AC%B8%EC%9E%90%EC%97%B4%20%EB%B0%98%EB%B3%B5) |
 | [2884](https://www.acmicpc.net/problem/2884) | 알람 시계 | C++ | 2026-12-14 | [보기](%EB%B0%B1%EC%A4%80/2000~2999/2800~2899/2884.%20%EC%95%8C%EB%9E%8C%20%EC%8B%9C%EA%B3%84) |
 | [3052](https://www.acmicpc.net/problem/3052) | 나머지 | C++ | 2026-12-17 | [보기](%EB%B0%B1%EC%A4%80/3052.%20%EB%82%98%EB%A8%B8%EC%A7%80) |
 | [4153](https://www.acmicpc.net/problem/4153) | 직각삼각형 | C++ | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/4000~4999/4100~4199/4153.%20%EC%A7%81%EA%B0%81%EC%82%BC%EA%B0%81%ED%98%95) |
-| [5622](https://www.acmicpc.net/problem/5622) | 다이얼 | C++17 | 2026-12-26 | [보기](%EB%B0%B1%EC%A4%80/5622.%20%EB%8B%A4%EC%9D%B4%EC%96%BC) |
+| [5622](https://www.acmicpc.net/problem/5622) | 다이얼 | C++ | 2026-12-26 | [보기](%EB%B0%B1%EC%A4%80/5622.%20%EB%8B%A4%EC%9D%B4%EC%96%BC) |
 | [8393](https://www.acmicpc.net/problem/8393) | 합 | C++ | 2026-12-15 | [보기](%EB%B0%B1%EC%A4%80/8000~8999/8300~8399/8393.%20%ED%95%A9) |
 | [8958](https://www.acmicpc.net/problem/8958) | OX퀴즈 | C++ | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/8000~8999/8900~8999/8958.%20OX%ED%80%B4%EC%A6%88) |
 | [10250](https://www.acmicpc.net/problem/10250) | ACM 호텔 | C++ | 2026-12-18 | [보기](%EB%B0%B1%EC%A4%80/10000~10999/10200~10299/10250.%20ACM%20%ED%98%B8%ED%85%94) |
@@ -40,5 +41,5 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 
 </details>
 
-<sub><a href="https://chromewebstore.google.com/detail/pdjmlcldkjegbmgapbklccfeffggnbhn">백준 확장 프로그램</a>이 맞았습니다!!를 받을 때마다 이 부분을 고칩니다. 마지막 갱신 2026-12-26</sub>
+<sub><a href="https://chromewebstore.google.com/detail/pdjmlcldkjegbmgapbklccfeffggnbhn">백준 확장 프로그램</a>이 맞았습니다!!를 받을 때마다 이 부분을 고칩니다. 마지막 갱신 2026-12-27</sub>
 <!-- boj-extension:end -->
