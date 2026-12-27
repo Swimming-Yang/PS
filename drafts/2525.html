@@ -1,0 +1,95 @@
+<p><img alt="BOJ 2525 오븐 시계 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/2525.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2064 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>0 ≤ A ≤ 23 (현재 시)</li>
+<li>0 ≤ B ≤ 59 (현재 분)</li>
+<li>0 ≤ C ≤ 1,000 (요리 시간, 분)</li>
+</ul>
+<h3>문제 요약</h3>
+<p>요리를 시작하는 시각(시, 분)과 필요한 시간(분)이 주어질 때, 요리가 끝나는 시각을 24시간제로 구하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/2525">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>먼저 현재 시와 분을 <code>hour</code>, <code>min</code>에, 요리 시간을 <code>time</code>에 입력받는다. 그리고 <code>min += time</code>으로 <strong>요리 시간을 분에 전부 더한다</strong>.</p>
+<p>더한 결과가 60 이상이면 <strong><code>min / 60</code>을 넘어간 시간으로, <code>min % 60</code>을 남은 분으로 분리한다</strong>. 넘어간 시간 <code>over_min</code>은 <code>hour</code>에 더한다. 변수 이름은 <code>over_min</code>이지만 실제로 담기는 값은 시간 단위다.</p>
+<p>마지막으로 <code>hour</code>가 24 이상이면 24를 한 번 빼서 0시부터 다시 세도록 한다. <code>C</code>가 최대 1,000분이므로 <code>hour</code>는 최대 23 + 17 = 40이다. 따라서 <strong>24를 한 번만 빼도 충분하다</strong>.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">//
+// Created by Swimming on 2026. 12. 27..
+//
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int hour;
+    int min;
+    int time;
+
+    cin &gt;&gt; hour &gt;&gt; min;
+    cin &gt;&gt; time;
+
+    //1. 분 더하기
+    min += time;
+
+    //1. 시간으로 치환
+    if (min &gt;= 60) {
+        int over_min = 0;
+        over_min = min / 60;
+        min = min % 60;
+        hour += over_min;
+    }
+
+    //2. 시간 더하기
+    if (hour &gt;= 24) {
+        hour -= 24;
+    }
+
+    cout &lt;&lt; hour &lt;&lt; &quot; &quot; &lt;&lt; min;
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>몫과 나머지 연산 (/, %)</h3>
+<p>정수끼리의 <code>/</code>는 몫, <code>%</code>는 나머지를 구하므로 분을 시간과 분으로 나눌 때 쓴다.</p>
+<pre><code class="language-cpp">int h = 135 / 60; // 2
+int m = 135 % 60; // 15
+</code></pre>
+<h3>복합 대입 연산자 (+=, -=)</h3>
+<p>변수의 현재 값에 더하거나 뺀 결과를 다시 같은 변수에 저장한다.</p>
+<pre><code class="language-cpp">min += time;  // min = min + time;
+hour -= 24;   // hour = hour - 24;
+</code></pre>
+<h3>cin 연속 입력</h3>
+<p><code>&gt;&gt;</code>를 이어 쓰면 공백이나 줄바꿈으로 구분된 값을 순서대로 읽는다.</p>
+<pre><code class="language-cpp">cin &gt;&gt; hour &gt;&gt; min;
+cin &gt;&gt; time;
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>입력값의 크기와 관계없이 덧셈, 나눗셈, 비교를 정해진 횟수만 수행하므로 시간 복잡도는 O(1)이다. 정수 변수 몇 개만 사용하므로 공간 복잡도도 O(1)이다.</p>
+<h3>더 빠르게</h3>
+<p>이미 O(1)이라 성능 면에서 더 개선할 부분은 사실상 없다.</p>
+<h3>코드 정리</h3>
+<p><code>if (min &gt;= 60)</code> 조건은 없어도 된다. 60 미만이면 <code>min / 60</code>이 0이고 <code>min % 60</code>은 <code>min</code> 그대로이므로 <code>hour += min / 60; min %= 60;</code> 두 줄로 줄일 수 있다. 이렇게 하면 <code>over_min</code> 변수도 필요 없다. 시간 처리도 <code>hour %= 24;</code>로 쓰면 조건문 없이 간결해진다. <code>min</code>과 <code>time</code>은 표준 라이브러리의 <code>std::min</code>, <code>time</code> 함수와 이름이 같아 <code>using namespace std;</code>와 함께 쓰면 헷갈릴 수 있으므로 <code>minute</code>, <code>cookTime</code> 같은 이름이 더 안전하다. 주석 번호가 둘 다 1로 시작하는 부분도 정리하면 좋다.</p>
+<h3>다른 풀이</h3>
+<p>시각 전체를 분 단위로 바꿔 한 번에 계산할 수 있다. <code>int total = (hour * 60 + min + time) % 1440;</code>으로 구한 뒤 <code>total / 60</code>과 <code>total % 60</code>을 출력하면 된다. 1440은 하루를 분으로 나타낸 값이다.</p>
