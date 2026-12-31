@@ -1,0 +1,117 @@
+<p><img alt="BOJ 1316 그룹 단어 체커 Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/1316.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 초</td>
+<td>128 MB</td>
+<td>C++17 / 2068 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>제약 조건</h3>
+<ul>
+<li>1 ≤ N ≤ 100</li>
+<li>1 ≤ 단어의 길이 ≤ 100</li>
+<li>단어는 알파벳 소문자로만 구성된다</li>
+<li>단어는 서로 중복되지 않는다</li>
+</ul>
+<h3>문제 요약</h3>
+<p>N개의 단어 중에서 같은 문자가 모두 연속해서만 나타나는 '그룹 단어'의 개수를 구하는 문제다.</p>
+<p><a href="https://www.acmicpc.net/problem/1316">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>단어를 앞에서부터 한 글자씩 보면서, <strong>지금까지 등장한 문자를 <code>vector&lt;char&gt; arr</code>에 기록</strong>한다. <code>arr</code>, <code>cur_alpha</code>, <code>is_group</code>은 <code>for</code>문 안에 선언해 단어마다 새로 초기화되도록 했다.</p>
+<p><code>find</code>로 찾았을 때 <code>arr</code>에 없는 문자라면 처음 나온 것이므로 <code>push_back</code>으로 넣고, <code>cur_alpha</code>를 이 문자로 바꾼다.</p>
+<p>이미 <code>arr</code>에 있는 문자라면 <code>cur_alpha</code>와 비교한다. 같으면 연속해서 나온 것이니 넘어가고, <strong>다르면 한 번 끊겼던 문자가 다시 나온 것</strong>이므로 <code>is_group</code>을 <code>false</code>로 두고 <code>break</code>한다.</p>
+<p>반복문이 끝난 뒤에도 <code>is_group</code>이 <code>true</code>인 단어만 <code>answer</code>에 더해 마지막에 출력한다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">//
+// Created by Swimming on 2026. 12. 27..
+//
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;string&gt;
+
+using namespace std;
+int main() {
+    int testcase_num;
+    cin &gt;&gt; testcase_num;
+
+    int answer = 0;
+
+    for (int i = 0; i &lt; testcase_num; i++) {
+        string word;
+        cin &gt;&gt; word;
+
+        //단어마다 초기화되도록 for문 안으로 이동
+        vector &lt;char&gt; arr;
+        char cur_alpha = 0;
+        bool is_group = true;
+
+        for (int j = 0; j &lt; word.size(); j++) {
+            char alpha = word[j];
+            //1. 배열에 없으면 넣어야함.
+            if (find(arr.begin(), arr.end(), alpha) == arr.end()) {
+                arr.push_back(alpha);
+                //현재 대상 알파벳을 현재 알파벳으로 변경
+                cur_alpha = alpha; 
+                continue;
+            }
+            //이미 배열에 있는 경우
+            else {
+                //같은 알파벳이 여러개 나오는 경우
+                if (alpha == cur_alpha) {
+                    continue;
+                }
+                //다른경우
+                else {
+                    is_group = false;
+                    break;
+                }
+            }
+        }
+
+        //끝까지 돌면 그룹단어
+        if (is_group) {
+            answer += 1;
+        }
+    }
+    cout &lt;&lt; answer;
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>std::find</h3>
+<p><code>&lt;algorithm&gt;</code>의 <code>find</code>는 범위에서 값을 찾아 해당 위치의 반복자를 반환하며, 없으면 끝 반복자를 반환한다.</p>
+<pre><code class="language-cpp">if (find(arr.begin(), arr.end(), alpha) == arr.end()) {
+    arr.push_back(alpha); // 처음 나온 문자
+}
+</code></pre>
+<h3>반복문 안의 변수 선언</h3>
+<p><code>for</code>문 안에서 선언한 변수는 반복마다 새로 만들어지므로 단어별 상태를 따로 초기화하지 않아도 된다.</p>
+<pre><code class="language-cpp">for (int i = 0; i &lt; n; i++) {
+    vector&lt;char&gt; arr;     // 매번 빈 상태
+    bool is_group = true; // 매번 true
+}
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>단어 길이를 L이라 하면 글자마다 <code>find</code>로 <code>arr</code>를 선형 탐색한다. <code>arr</code>에는 서로 다른 소문자만 들어가 최대 26개이므로 시간 복잡도는 O(26 × N × L), 즉 사실상 O(N × L)이다. 추가 공간은 단어를 담는 O(L)과 <code>arr</code>의 최대 26칸이면 충분하다.</p>
+<h3>더 빠르게</h3>
+<p>입력 크기가 작아 지금 코드로도 충분히 빠르다. 탐색을 없애려면 <code>vector</code> 대신 <code>bool seen[26] = {false};</code>를 두고 <code>seen[alpha - 'a']</code>로 등장 여부를 바로 확인하면 된다.</p>
+<h3>코드 정리</h3>
+<p><code>continue</code>와 <code>break</code>를 쓰고 있어 중첩된 <code>else</code>는 필요 없다. 이미 나온 문자이면서 <code>alpha != cur_alpha</code>인 경우만 검사하면 분기가 하나로 줄어든다. 또한 <code>for (char alpha : word)</code>를 쓰면 인덱스 <code>j</code>가 사라지고, <code>int</code>와 <code>word.size()</code>의 부호 있는/없는 정수 비교도 피할 수 있다. <code>testcase_num</code>은 단어의 개수이므로 <code>word_count</code> 같은 이름이 더 정확하다.</p>
+<h3>다른 풀이</h3>
+<p><code>cur_alpha</code> 대신 바로 앞 글자를 이용할 수도 있다. <code>j &gt; 0</code>이고 <code>word[j] != word[j - 1]</code>일 때 <code>word.find(word[j]) &lt; j</code>이면, 떨어져 있던 문자가 다시 나온 것이므로 그룹 단어가 아니다. 별도의 컨테이너 없이 풀 수 있고 길이가 최대 100이라 성능도 문제없다.</p>
