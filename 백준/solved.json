@@ -317,11 +317,25 @@
    "time": "1",
    "folder": "2798. 블랙잭",
    "languages": [
-    "C++17"
+    "C++"
    ],
    "date": "2027-01-01",
    "updated": "2027-01-01",
    "level": 4
+  },
+  {
+   "id": 2393,
+   "title": "Rook",
+   "language": "C++17",
+   "memory": "2064",
+   "time": "1",
+   "folder": "2393. Rook",
+   "languages": [
+    "C++17"
+   ],
+   "date": "2027-01-02",
+   "updated": "2027-01-02",
+   "level": 1
   }
  ]
 }
