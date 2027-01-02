@@ -1,0 +1,71 @@
+<p><img alt="BOJ 2393 Rook Unrated" src="https://raw.githubusercontent.com/Swimming-Yang/PS/blog-drafts/cards/2393.png" /></p>
+<h2>문제 정보</h2>
+<hr />
+<table>
+<thead>
+<tr>
+<th>시간 제한</th>
+<th>메모리 제한</th>
+<th>내 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 초</td>
+<td>128 MB</td>
+<td>C++17 / 2064 KB / 1 ms</td>
+</tr>
+</tbody>
+</table>
+<h3>문제 요약</h3>
+<p>체스 말 중 하나인 룩(Rook)을 주어진 아스키 아트 모양 그대로 출력하는 문제다. 입력은 없고, 줄 끝에 불필요한 공백이 붙으면 안 된다.</p>
+<p><a href="https://www.acmicpc.net/problem/2393">문제 보기</a></p>
+<h2>접근방법</h2>
+<hr />
+<p>입력이나 계산 없이 정해진 그림을 그대로 출력하면 되는 문제다. 핵심은 <strong>모양을 한 글자도 틀리지 않고 옮기는 것</strong>이다.</p>
+<p>그림에는 역슬래시 <code>\</code>가 여러 번 나온다. 일반 문자열에서는 <code>\\</code>처럼 이스케이프해야 하므로, <strong>raw 문자열 리터럴</strong> <code>R"(...)"</code>로 그림 전체를 감싸 보이는 그대로 적었다.</p>
+<p>여러 줄을 하나의 문자열에 담았기 때문에 <code>cout</code> 한 번으로 출력이 끝난다. 첫 줄은 <code>R"(</code> 바로 뒤에서 시작해 불필요한 빈 줄이 생기지 않고, 마지막 줄 뒤의 줄바꿈은 문자열에 그대로 포함된다.</p>
+<h2>코드</h2>
+<hr />
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+
+    cout &lt;&lt; R&quot;(  ___  ___  ___
+  | |__| |__| |
+  |           |
+   \_________/
+    \_______/
+     |     |
+     |     |
+     |     |
+     |     |
+     |_____|
+  __/       \__
+ /             \
+/_______________\
+)&quot;;
+}
+</code></pre>
+<h2>기억할 문법</h2>
+<hr />
+<h3>raw 문자열 리터럴 R"(...)"</h3>
+<p>괄호 안의 역슬래시, 따옴표, 줄바꿈을 이스케이프 처리 없이 그대로 문자열에 담는다(C++11부터 지원).</p>
+<pre><code class="language-cpp">cout &lt;&lt; R&quot;(  \___/
+  |   |)&quot;;
+</code></pre>
+<h3>사용자 지정 구분자</h3>
+<p>문자열 안에 <code>)"</code>가 들어가야 할 때는 <code>R"구분자(...)구분자"</code> 형태로 끝 위치를 구별한다.</p>
+<pre><code class="language-cpp">cout &lt;&lt; R&quot;art(say &quot;(hi)&quot;)art&quot;;
+</code></pre>
+<h2>AI 의견</h2>
+<hr />
+<h3>복잡도</h3>
+<p>출력 크기가 고정되어 있으므로 시간 복잡도와 추가 공간 복잡도 모두 O(1)이다.</p>
+<h3>더 빠르게</h3>
+<p>고정된 문자열을 한 번 출력할 뿐이라 의미 있게 더 빠르게 만들 여지는 없다.</p>
+<h3>코드 정리</h3>
+<p>raw 문자열을 사용해 이미 충분히 깔끔하다. 굳이 손본다면 <code>using namespace std;</code> 대신 <code>std::cout</code>을 쓰는 정도다. 그림 내부의 들여쓰기는 출력에 그대로 반영되므로 코드 정렬에 맞춰 바꾸면 안 된다.</p>
+<h3>다른 풀이</h3>
+<p>줄마다 <code>cout</code>이나 <code>puts</code>로 나눠 출력할 수도 있다. 이 경우 일반 문자열을 쓰면 모든 <code>\</code>를 <code>\\</code>로 이스케이프해야 해서 지금 방식이 실수할 가능성이 더 적다.</p>
